@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "automation-model-evaluation"
+version = "0.1.0"
+description = "Privacy-preserving home automation model evaluation"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "alembic>=1.13,<2",
+  "fastapi>=0.110,<1",
+  "psycopg[binary]>=3.1,<4",
+  "typer>=0.9,<1",
+  "uvicorn>=0.22,<1",
+]
+
+[project.scripts]
+ame = "automation_model_evaluation.cli:main"
+
+[dependency-groups]
+dev = [
+  "httpx>=0.24,<1",
+  "pytest>=7,<9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/automation_model_evaluation"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
