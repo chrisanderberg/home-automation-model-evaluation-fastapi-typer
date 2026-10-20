@@ -10,7 +10,7 @@ evaluation variants without storing raw device or sensor histories.
 ## Current status
 
 The project is in planning and bootstrap preparation. Application code has not
-yet been created.
+been hardened for production, but the one-shot MVP is implemented.
 
 ## Read first
 
@@ -27,3 +27,19 @@ yet been created.
 An interactive interface is deferred. The later direction is Jinja templates,
 modern CSS, and optional htmx rather than a Vite SPA.
 
+## Run locally
+
+```bash
+cp .env.example .env
+docker compose up -d --wait db
+export AME_DATABASE_URL=postgresql://ame:ame@127.0.0.1:54329/ame
+uv sync --all-groups
+uv run alembic upgrade head
+uv run uvicorn automation_model_evaluation.main:app --reload
+```
+
+In another terminal:
+
+```bash
+uv run ame report CONTROL_ID VARIANT_ID
+```
