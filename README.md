@@ -43,3 +43,11 @@ In another terminal:
 ```bash
 uv run ame report CONTROL_ID VARIANT_ID
 ```
+
+Run PostgreSQL integration coverage after starting Compose:
+
+```bash
+AME_DATABASE_URL=postgresql://ame:ame@127.0.0.1:54329/ame \
+AME_RUN_INTEGRATION=1 \
+uv run pytest
+```

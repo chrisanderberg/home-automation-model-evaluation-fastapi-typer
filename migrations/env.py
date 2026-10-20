@@ -14,6 +14,9 @@ if config.config_file_name is not None:
 database_url = os.getenv("AME_DATABASE_URL")
 if not database_url:
     raise RuntimeError("AME_DATABASE_URL must be set before running migrations")
+if database_url.startswith("postgresql://"):
+    # SQLAlchemy otherwise selects the uninstalled psycopg2 dialect.
+    database_url = "postgresql+psycopg://" + database_url.removeprefix("postgresql://")
 config.set_main_option("sqlalchemy.url", database_url)
 
 target_metadata = None
