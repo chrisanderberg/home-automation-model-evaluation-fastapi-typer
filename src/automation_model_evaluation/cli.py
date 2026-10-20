@@ -21,9 +21,9 @@ def version() -> None:
 def report(control_id: str, variant_id: str, api_url: str = "http://127.0.0.1:8000") -> None:
     """Fetch and display a ranked report through the HTTP API."""
     rows = fetch_rows(control_id, variant_id, api_url)
-    typer.echo("rank\tmodel\tcondition\tacceptable fraction")
+    typer.echo("rank\tmodel\tcondition\tstationary acceptable probability")
     for row in rows:
-        score = row["acceptable_fraction"]
+        score = row["stationary_acceptable_probability"]
         typer.echo("{}\t{}\t{}\t{}".format(row["rank"] or "n/a", row["model_id"], row["condition_id"], "n/a" if score is None else "{:.3f}".format(score)))
 
 

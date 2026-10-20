@@ -31,6 +31,8 @@ defaults that should evolve as implementation teaches durable lessons.
   control and evaluation variant.
 - Reports shall distinguish raw aggregate measures from derived performance
   measures and rankings.
+- Reports shall rank eligible model-condition combinations by default using the
+  acceptable state's stationary probability in the inferred two-state CTMC.
 - A later server-rendered interface shall use Jinja; a Vite SPA is out of
   scope for this project.
 
@@ -56,7 +58,6 @@ defaults that should evolve as implementation teaches durable lessons.
 
 ## Open questions
 
-- Which derived measure or measures determine a report's ranking?
 - How should reports define and communicate a materially stable ranking across
   evaluation variants?
 - Will duration and transition data be submitted in one atomic observation
@@ -74,4 +75,3 @@ defaults that should evolve as implementation teaches durable lessons.
 - Record reusable implementation guidance here rather than in transient task
   notes.
 - Remove superseded guidance rather than preserving contradictory history.
-
