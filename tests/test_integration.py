@@ -16,6 +16,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_aggregate_ingestion_rejects_cross_control_data_and_retries() -> None:
+    """The database rejects mixed ownership and counts a retried delta once."""
     suffix = uuid.uuid4().hex
     control = "control-" + suffix
     other_control = "other-" + suffix

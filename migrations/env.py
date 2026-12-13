@@ -1,4 +1,4 @@
-"""Alembic environment for PostgreSQL schema migrations."""
+"""Run schema migrations against the same configured PostgreSQL datastore."""
 
 from logging.config import fileConfig
 import os
@@ -11,6 +11,7 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
+# Migrations require an explicit target to avoid changing an unintended database.
 database_url = os.getenv("AME_DATABASE_URL")
 if not database_url:
     raise RuntimeError("AME_DATABASE_URL must be set before running migrations")
@@ -23,7 +24,7 @@ target_metadata = None
 
 
 def run_migrations_offline() -> None:
-    """Run migrations without a live database connection."""
+    """Render PostgreSQL migration SQL without changing a database."""
     context.configure(
         url=config.get_main_option("sqlalchemy.url"),
         target_metadata=target_metadata,
@@ -36,7 +37,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    """Run migrations through a PostgreSQL connection."""
+    """Apply migrations transactionally to the configured PostgreSQL database."""
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",

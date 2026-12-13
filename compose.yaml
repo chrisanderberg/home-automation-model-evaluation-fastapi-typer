@@ -1,4 +1,5 @@
 services:
+  # PostgreSQL is the canonical store for configuration and aggregate evidence.
   db:
     image: postgres:16
     environment:
@@ -6,8 +7,10 @@ services:
       POSTGRES_USER: ame
       POSTGRES_PASSWORD: ame
     ports:
+      # A non-default host port avoids colliding with another local PostgreSQL.
       - "54329:5432"
     healthcheck:
+      # API and migration commands should wait until the database accepts connections.
       test: ["CMD-SHELL", "pg_isready -U ame -d ame"]
       interval: 2s
       timeout: 3s

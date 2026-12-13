@@ -1,7 +1,10 @@
+"""Unit coverage for ranking meaning and cross-variant comparison policy."""
+
 from automation_model_evaluation.reports import compare_rankings, ranked_rows
 
 
 def row(model_id: str, condition_id: str, acceptable: int, unacceptable: int) -> dict:
+    """Build a minimal observed model-condition row for report tests."""
     return {
         "control_id": "light",
         "model_id": model_id,
@@ -15,6 +18,7 @@ def row(model_id: str, condition_id: str, acceptable: int, unacceptable: int) ->
 
 
 def test_ranked_rows_orders_model_condition_combinations() -> None:
+    """Higher long-run acceptable probability receives the better rank."""
     rows = ranked_rows([row("a", "night", 9, 1), row("b", "cold", 4, 1)])
 
     assert [(item["model_id"], item["condition_id"], item["rank"]) for item in rows] == [
@@ -24,6 +28,7 @@ def test_ranked_rows_orders_model_condition_combinations() -> None:
 
 
 def test_ranked_rows_uses_stationary_distribution_not_occupancy() -> None:
+    """Ranking reflects inferred transition behavior rather than raw occupancy."""
     occupancy_leader = row("occupancy", "night", 90, 10)
     occupancy_leader["acceptable_to_unacceptable_transition_count"] = 9
     occupancy_leader["unacceptable_to_acceptable_transition_count"] = 1
@@ -38,6 +43,7 @@ def test_ranked_rows_uses_stationary_distribution_not_occupancy() -> None:
 
 
 def test_compare_rankings_marks_two_position_change_material() -> None:
+    """The stability report flags movement of at least two rank positions."""
     left = [row("a", "night", 9, 1), row("b", "cold", 8, 2), row("c", "hot", 7, 3)]
     right = [row("a", "night", 7, 3), row("b", "cold", 8, 2), row("c", "hot", 9, 1)]
 

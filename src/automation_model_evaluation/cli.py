@@ -1,4 +1,4 @@
-"""Typer entry point for reporting commands."""
+"""Provide human-readable reports while treating the HTTP API as the contract."""
 
 import json
 from urllib.parse import quote, urlencode
@@ -19,7 +19,7 @@ def version() -> None:
 
 @app.command()
 def report(control_id: str, variant_id: str, api_url: str = "http://127.0.0.1:8000") -> None:
-    """Fetch and display a ranked report through the HTTP API."""
+    """Display model-condition ranks for one control and evaluation variant."""
     rows = fetch_rows(control_id, variant_id, api_url)
     typer.echo("rank\tmodel\tcondition\tstationary acceptable probability")
     for row in rows:
@@ -28,7 +28,7 @@ def report(control_id: str, variant_id: str, api_url: str = "http://127.0.0.1:80
 
 
 def fetch_rows(control_id: str, variant_id: str, api_url: str) -> list[dict]:
-    """Fetch ranked rows for one control and evaluation variant."""
+    """Obtain report data through the same public API available to other clients."""
     query = urlencode({"evaluation_variant_id": variant_id, "ranked": "true"})
     try:
         url = api_url.rstrip("/") + "/controls/" + quote(control_id, safe="") + "/aggregates?" + query
@@ -41,7 +41,7 @@ def fetch_rows(control_id: str, variant_id: str, api_url: str) -> list[dict]:
 
 @app.command()
 def stability(control_id: str, left_variant_id: str, right_variant_id: str, api_url: str = "http://127.0.0.1:8000") -> None:
-    """Show rank changes for combinations observed under two variants."""
+    """Show whether model-condition ranks materially change between variants."""
     comparisons = compare_rankings(fetch_rows(control_id, left_variant_id, api_url), fetch_rows(control_id, right_variant_id, api_url))
     typer.echo("model\tcondition\tleft rank\tright rank\tchange\tmaterial")
     for item in comparisons:
